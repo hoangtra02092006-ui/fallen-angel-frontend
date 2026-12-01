@@ -1,0 +1,9 @@
+/* K11, K13, T01, T02 - chỉ dùng token */
+.account-body{margin-top:var(--space-5);border-top:1px solid var(--color-border)}
+.account-nav button{display:flex;align-items:center;height:48px;padding:0 var(--space-4);font:inherit;font-size:var(--fs-small);color:var(--color-text-secondary);background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;text-align:left}
+.account-nav button:hover{color:var(--color-text);background:var(--color-surface)}
+.account-nav button:disabled{color:var(--color-text-disabled);cursor:not-allowed;background:none}
+@media (min-width:960px){.account-nav button{width:100%;border-bottom:0;border-left:3px solid transparent}}
+.account-head{margin-bottom:0}
+.account-forms{gap:var(--space-5);align-items:start}
+.address-actions{padding-top:var(--space-2)}
