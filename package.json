@@ -1,0 +1,9 @@
+{
+  "name": "fallen-angel-frontend",
+  "private": true,
+  "scripts": {
+    "dev:shop": "pnpm --filter @fa/shop dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

@@ -1,0 +1,14 @@
+/* Bổ sung dùng chung khi chuyển bản thiết kế sang React (chỉ dùng token). */
+.section-sm{margin-top:var(--space-5)}
+.narrow{max-width:600px;margin-left:auto;margin-right:auto}
+.guest-code{font-family:var(--font-mono);font-size:28px;letter-spacing:.12em}
+.link-reset{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.fill{flex:1;min-width:0}
+.mt-0{margin-top:0}
+.mt-2{margin-top:var(--space-2)}
+.mt-4{margin-top:var(--space-4)}
+.mt-5{margin-top:var(--space-5)}
+.mt-6{margin-top:var(--space-6)}
+.dev-hint{font-size:12px;color:var(--color-text-tertiary)}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--color-secondary);color:var(--color-text-inverse);padding:var(--space-2) var(--space-4)}
+.skip-link:focus{left:var(--space-2);top:var(--space-2)}
