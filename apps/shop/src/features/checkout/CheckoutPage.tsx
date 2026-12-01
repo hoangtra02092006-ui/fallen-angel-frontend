@@ -443,7 +443,7 @@ export default function CheckoutPage() {
                   <div className="option-list section-sm" data-invalid={errors.storeCode ? "true" : undefined} aria-describedby={errors.storeCode ? "co-store-err" : undefined}>
                     {stores.data.map((s) => {
                       const sel = s.code === f.storeCode;
-                      const status = sel && fresh && quoteInput.storeCode === s.code ? q : null;
+                      const status = q?.stores.find((x) => x.storeCode === s.code);
                       return (
                         <OptionCard
                           key={s.code}
@@ -455,9 +455,9 @@ export default function CheckoutPage() {
                           meta={`${s.address} · ${s.hours}`}
                         >
                           {status &&
-                            (status.storeShortage ? (
+                            (status.shortLines > 0 ? (
                               <span className="option__meta t-warning" style={{ display: "block" }}>
-                                Cửa hàng thiếu hàng. Hàng chuyển từ kho, dự kiến {etaText(status.eta)}
+                                Thiếu {status.shortLines} sản phẩm. Hàng chuyển từ kho, dự kiến {etaText(status.eta)}
                               </span>
                             ) : (
                               <span className="option__meta t-success" style={{ display: "block" }}>

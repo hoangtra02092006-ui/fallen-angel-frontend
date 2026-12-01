@@ -224,7 +224,10 @@ export function listProducts(params: ProductListParams): ProductListResult {
   if (params.priceMin != null) list = list.filter((p) => price(p) >= params.priceMin!);
   if (params.priceMax != null) list = list.filter((p) => price(p) <= params.priceMax!);
   if (isEmptyScenario()) list = [];
-  const colors = [...new Set(scope.flatMap((p) => p.colors))].map((c) => COLORS[c]);
+  // Màu đang lọc luôn có trong facets (kể cả khi phạm vi không có) để chip hiện tên tiếng Việt
+  const colors = [...new Set([...scope.flatMap((p) => p.colors), ...(params.colors ?? [])])]
+    .map((c) => COLORS[c])
+    .filter(Boolean);
   const sizes = [...new Set(scope.flatMap((p) => p.sizes))];
   const materials = [...new Set(scope.map((p) => p.material))];
   const prices = scope.map(price);
@@ -583,6 +586,14 @@ export function quote(input: CheckoutInput): Quote {
         }
       : null,
     storeShortage,
+    stores:
+      input.fulfillment === "pickup"
+        ? STORES.map((s) => {
+            const shortLines = lines.filter((l) => available(s.code, l.sku) < l.qty).length;
+            const se = eta("pickup", s.city, input.alterations.length > 0 || shortLines > 0);
+            return { storeCode: s.code, shortLines, eta: se };
+          })
+        : [],
   };
 }
 

@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, NavLink, Outlet, matchPath, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { IconBag, IconClose, IconMenu, IconSearch, IconUser } from "@fa/ui";
-import { GROUP_LABEL, type Group } from "@/api";
+import { catalogApi, GROUP_LABEL, type Group } from "@/api";
 import { useCart } from "./cart";
 import { useSession } from "./session";
 
@@ -33,6 +34,10 @@ export function SiteLayout() {
   const { customer } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  // Trang sản phẩm: gạch chân nhóm của sản phẩm, đọc từ cache query của ProductPage (không gọi thêm)
+  const slug = matchPath("/san-pham/:slug", pathname)?.params.slug ?? "";
+  const product = useQuery({ queryKey: ["product", slug], queryFn: () => catalogApi.product(slug), enabled: false });
+  const activeGroup = slug ? product.data?.group : undefined;
   useEffect(() => {
     setMenuOpen(false);
     window.scrollTo(0, 0);
@@ -58,7 +63,12 @@ export function SiteLayout() {
           <Link className="logo" to="/">FALLEN ANGEL</Link>
           <nav className="site-nav" aria-label="Nhóm sản phẩm">
             {GROUPS.map((g) => (
-              <NavLink key={g} to={`/danh-muc/${g}`} className={({ isActive }) => (isActive ? "is-active" : undefined)}>
+              <NavLink
+                key={g}
+                to={`/danh-muc/${g}`}
+                className={({ isActive }) => (isActive || activeGroup === g ? "is-active" : undefined)}
+                aria-current={activeGroup === g ? "true" : undefined}
+              >
                 {GROUP_LABEL[g]}
               </NavLink>
             ))}

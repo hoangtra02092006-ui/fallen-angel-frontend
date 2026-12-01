@@ -290,10 +290,11 @@ export function Price({ price, original, size = "md" }: { price: number; origina
   );
 }
 
-export function ProductImage({ kind, label, square }: { kind: "top" | "bottom"; label?: string; square?: boolean }) {
+export function ProductImage({ kind, label, square, caption }: { kind: "top" | "bottom"; label?: string; square?: boolean; caption?: string }) {
   return (
     <div className={cx("ph", square && "ph--sq")} role="img" aria-label={label ?? "Ảnh sản phẩm"}>
       <GarmentSvg kind={kind} />
+      {caption && <span className="ph__label" aria-hidden="true">{caption}</span>}
     </div>
   );
 }

@@ -176,6 +176,8 @@ export interface Quote {
   coupon: { code: string; applied: boolean; message: string } | null;
   points: { available: number; maxUsable: number; used: number; message: string | null } | null;
   storeShortage: boolean; // nhận tại CH mà cửa hàng thiếu -> chuyển từ kho (BR-06)
+  /** Nhận tại CH: tình trạng hàng + ngày dự kiến của từng cửa hàng (K06). Giao tận nhà: []. */
+  stores: Array<{ storeCode: string; shortLines: number; eta: { from: string; to: string } }>;
 }
 
 export type OrderStatus =

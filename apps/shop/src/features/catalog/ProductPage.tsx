@@ -125,7 +125,7 @@ function ProductView({ product: p }: { product: ProductDetail }) {
       <div className="layout-2col">
         <div className="pdp-gallery">
           {["mặt trước", "mặt sau", "chi tiết"].map((view) => (
-            <ProductImage key={view} kind={p.kind} label={`${p.name}, màu ${color.name} - ${view}`} />
+            <ProductImage key={view} kind={p.kind} label={`${p.name}, màu ${color.name} - ${view}`} caption={`${color.name} - ${view}`} />
           ))}
         </div>
 

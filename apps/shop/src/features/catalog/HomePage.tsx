@@ -8,6 +8,21 @@ import "./catalog.css";
 
 const GROUPS: Group[] = ["nu", "nam", "tre-em"];
 
+function GroupSvg({ group }: { group: Group }) {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" aria-hidden="true">
+      {group === "nam" ? (
+        <>
+          <path d="M24 7 14 11 6 41l7 2 6-21v35h26V22l6 21 7-2-8-30-10-4-8 7z" />
+          <path d="M32 14v43" />
+        </>
+      ) : (
+        <path d="M23 8 11 14 5 26l8 4 4-6v32h30V24l4 6 8-4-6-12-12-6c-1 4-5 6-9 6s-8-2-9-6z" />
+      )}
+    </svg>
+  );
+}
+
 /** K01 Trang chủ: nhóm, danh mục cấp 2, khối "Đang giảm giá". */
 export default function HomePage() {
   useTitle("");
@@ -23,6 +38,7 @@ export default function HomePage() {
           {GROUPS.map((g) => (
             <li key={g}>
               <Link className="p-card" to={`/danh-muc/${g}`}>
+                <div className="ph ph--sq"><GroupSvg group={g} /></div>
                 <div className="p-card__body"><span className="t-h2 p-card__name">{GROUP_LABEL[g]}</span></div>
               </Link>
             </li>

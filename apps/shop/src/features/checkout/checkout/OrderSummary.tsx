@@ -5,7 +5,7 @@ import { LoadError } from "@/app/feedback";
 
 const minus = (n: number) => (n > 0 ? `-${formatVnd(n)}` : "-");
 
-export const etaText = (eta: Quote["eta"]) => `${formatDate(eta.from)} - ${formatDate(eta.to)}`;
+export const etaText = (eta: { from: string; to: string }) => `${formatDate(eta.from)} - ${formatDate(eta.to)}`;
 
 /** Bảng giá theo thứ tự BR-08: giá gốc, giảm có thời hạn, mua 2, mã, tiền hàng, phí giao, điểm, tổng. */
 export function PriceRows({ s, couponCode, pointsUsed }: { s: PriceSummary; couponCode?: string | null; pointsUsed: number }) {

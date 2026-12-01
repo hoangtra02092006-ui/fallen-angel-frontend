@@ -1,5 +1,6 @@
 /* K06 Thanh toán - chỉ dùng token */
 .co-fieldset{border:0;padding:0;margin:0;min-width:0}
+.stack-lg>.co-fieldset+.co-fieldset{margin-top:var(--space-6)}
 .co-legend{padding:0;width:100%;float:left}
 .co-legend + *{clear:both}
 .co-legend .step-title{margin:0 0 var(--space-4)}
