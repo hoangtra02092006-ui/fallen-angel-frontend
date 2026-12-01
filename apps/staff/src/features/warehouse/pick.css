@@ -1,0 +1,6 @@
+/* W03: chỉ in nhãn vận đơn khi bấm "In nhãn". */
+@media print {
+  body * { visibility: hidden; }
+  .w03-print, .w03-print * { visibility: visible; }
+  .w03-print { position: absolute; left: 0; top: 0; width: 100mm; border: 1px solid currentColor; }
+}

@@ -1,0 +1,8 @@
+/* App nhân viên - chỉ dùng token */
+.staff-logout{background:none;border:0;padding:0;color:var(--color-text-inverse);font:inherit;text-decoration:underline;cursor:pointer}
+.staff-logout:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.staff-main:focus{outline:0}
+.login-wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:var(--space-6) var(--gutter);background:var(--color-surface)}
+.login-wrap .panel{width:100%;max-width:400px;margin:0 auto}
+/* Lưới 2 cột: cho cột co lại dưới bề rộng nội dung (tránh tràn ngang ở 360px khi bảng có mã không xuống dòng) */
+.layout-2col>*{min-width:0}

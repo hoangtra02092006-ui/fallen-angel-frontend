@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev:shop": "pnpm --filter @fa/shop dev",
+    "dev:staff": "pnpm --filter @fa/staff dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck"
   }
