@@ -1,0 +1,9 @@
+/* K06 Thanh toán - chỉ dùng token */
+.co-fieldset{border:0;padding:0;margin:0;min-width:0}
+.co-legend{padding:0;width:100%;float:left}
+.co-legend + *{clear:both}
+.co-legend .step-title{margin:0 0 var(--space-4)}
+.co-lines{display:block}
+.co-kv-row{display:contents}
+.co-input-sm{max-width:calc(var(--space-6) * 6)}
+.co-coupon{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap}

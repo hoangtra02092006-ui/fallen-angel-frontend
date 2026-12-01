@@ -44,7 +44,7 @@ a{color:inherit}
 
 /* ---------- Layout ---------- */
 .container{width:100%;max-width:calc(var(--container-max) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
-.page{padding:var(--space-5) 0 var(--space-8)}
+.page{padding-top:var(--space-5);padding-bottom:var(--space-8)}
 .stack>*+*{margin-top:var(--space-4)}
 .stack-sm>*+*{margin-top:var(--space-2)}
 .stack-lg>*+*{margin-top:var(--space-6)}

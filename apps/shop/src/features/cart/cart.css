@@ -1,0 +1,4 @@
+/* K04 Giỏ hàng - chỉ dùng biến trong tokens.css */
+.cart-line__img{display:block;color:inherit}
+.cart-line__head{align-items:flex-start}
+.cart-line__head .line__name{min-width:0;overflow-wrap:anywhere}

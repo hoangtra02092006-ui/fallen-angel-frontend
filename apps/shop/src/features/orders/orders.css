@@ -1,0 +1,6 @@
+/* K09, K10, T01 - chỉ dùng token */
+.order-box__title{margin-bottom:0}
+.order-items{border-top:1px solid var(--color-border)}
+.order-divider{margin:0}
+.order-skeleton__bar{height:64px;margin:var(--space-4) 0}
+.order-skeleton__thumb{width:80px;height:80px;flex:none}

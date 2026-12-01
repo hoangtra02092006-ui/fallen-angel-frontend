@@ -39,6 +39,7 @@ import {
   type SeedProduct,
 } from "./data";
 
+const vnd = (n: number) => `${n.toLocaleString("vi-VN").replace(/,/g, ".")}đ`;
 const FREE_SHIPPING_THRESHOLD = 500000; // BR-10
 const SHIPPING_FEE = 50000;
 const POINT_VALUE = 100; // BR-12
@@ -629,7 +630,7 @@ export function placeOrder(input: CheckoutInput, idempotencyKey: string, expecte
   const outLines = q.lines.filter((l) => l.problem);
   if (outLines.length) throw new ApiError("OUT_OF_STOCK", "Một số sản phẩm vừa hết hàng, vui lòng kiểm tra lại giỏ.", undefined, { lines: outLines }); // E5
   if (q.summary.grandTotal !== expectedTotal)
-    throw new ApiError("PRICE_CHANGED", `Giá đơn hàng đã thay đổi từ ${expectedTotal} thành ${q.summary.grandTotal}.`, undefined, { oldTotal: expectedTotal, newTotal: q.summary.grandTotal }); // E6
+    throw new ApiError("PRICE_CHANGED", `Giá đơn hàng đã thay đổi từ ${vnd(expectedTotal)} thành ${vnd(q.summary.grandTotal)}.`, undefined, { oldTotal: expectedTotal, newTotal: q.summary.grandTotal }); // E6
   // Giữ hàng (BR-06): nhận tại CH giữ ở cửa hàng nếu đủ, thiếu thì giữ ở kho để chuyển sang.
   const store = STORES.find((s) => s.code === input.storeCode) ?? null;
   const reserved: Array<{ loc: string; sku: string; qty: number }> = [];
@@ -704,6 +705,18 @@ function setStatus(o: Order, s: OrderStatus, reason?: string) {
   o.history.push({ status: s, at: nowIso() });
   if (reason) o.cancelReason = reason;
 }
+/** GD-22: đơn bị hủy do thanh toán thẻ thất bại / quá hạn -> trả hàng về giỏ để khách "Đặt lại". */
+function restoreToCart(o: Order) {
+  const cid = (o as Order & { _customerId?: string })._customerId;
+  const key = cid ? `cus:${cid}` : `guest:${guestToken()}`;
+  const lines = (db().carts[key] ??= []);
+  for (const l of o.lines) {
+    const ex = lines.find((x) => x.sku === l.sku);
+    if (ex) ex.qty += l.qty;
+    else lines.push({ id: uid("line"), sku: l.sku, qty: l.qty });
+  }
+}
+
 function cancelInternal(o: Order, reason: string) {
   const r = (o as Order & { _reserved?: Array<{ loc: string; sku: string; qty: number }> })._reserved ?? [];
   r.forEach((x) => release(x.loc, x.sku, x.qty));
@@ -720,7 +733,10 @@ function runLazyJobs() {
     if (p.status === "pending" && new Date(p.expiresAt) < new Date()) {
       p.status = "failed";
       const o = d.orders.find((x) => x.code === p.orderCode);
-      if (o && o.status === "pending_payment") cancelInternal(o, "Chưa thanh toán trong 15 phút");
+      if (o && o.status === "pending_payment") {
+        cancelInternal(o, "Chưa thanh toán trong 15 phút");
+        restoreToCart(o);
+      }
     }
   }
   save();
@@ -741,17 +757,19 @@ export function completeMockPayment(id: string, outcome: "success" | "fail" | "m
   if (!p) throw new ApiError("NOT_FOUND", "Không tìm thấy phiên thanh toán.");
   const o = d.orders.find((x) => x.code === p.orderCode)!;
   if (p.status !== "pending") return strip(o); // webhook lặp: bỏ qua
-  if (outcome === "success" || outcome === "double") {
+  if (outcome === "success") {
     p.status = "succeeded";
     o.paid = true;
     setStatus(o, "confirmed");
-  } else if (outcome === "mismatch") {
+  } else if (outcome === "mismatch" || outcome === "double") {
+    // E10: cổng báo lệch tiền hoặc báo thanh toán 2 lần -> chỉ ghi nhận 1 lần, đơn chuyển "Cần kiểm tra"
     p.status = "succeeded";
     o.paid = true;
     setStatus(o, "needs_review");
   } else {
     p.status = "failed";
     cancelInternal(o, "Thanh toán thất bại");
+    restoreToCart(o);
   }
   save();
   return strip(o);

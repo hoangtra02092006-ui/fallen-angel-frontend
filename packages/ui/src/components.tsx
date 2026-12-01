@@ -412,8 +412,11 @@ export function Modal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   useEffect(() => {
     if (!open) return;
+    const close = () => onCloseRef.current();
     const prev = document.activeElement as HTMLElement | null;
     const el = ref.current;
     const focusables = () =>
@@ -422,7 +425,7 @@ export function Modal({
       );
     focusables()[0]?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") close();
       if (e.key === "Tab") {
         const f = focusables();
         if (!f.length) return;
@@ -438,7 +441,7 @@ export function Modal({
       document.body.style.overflow = "";
       prev?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   return (
     <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
