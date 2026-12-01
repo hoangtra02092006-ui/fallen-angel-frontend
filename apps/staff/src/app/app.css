@@ -6,3 +6,10 @@
 .login-wrap .panel{width:100%;max-width:400px;margin:0 auto}
 /* Lưới 2 cột: cho cột co lại dưới bề rộng nội dung (tránh tràn ngang ở 360px khi bảng có mã không xuống dòng) */
 .layout-2col>*{min-width:0}
+/* 360px: menu trên cùng và tab trạng thái xếp lưới, mọi mục đều nhìn thấy (không cuộn ngang ẩn mục) */
+@media (max-width:599px){
+  .staff-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));overflow:visible;white-space:normal}
+  .staff-nav a{height:auto;min-height:44px;padding:var(--space-2) var(--space-4)}
+  .staff-main .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));column-gap:var(--space-4);row-gap:0;overflow:visible;white-space:normal}
+  .staff-main .tabs button,.staff-main .tabs a{height:auto;min-height:44px;min-width:0;text-align:left}
+}

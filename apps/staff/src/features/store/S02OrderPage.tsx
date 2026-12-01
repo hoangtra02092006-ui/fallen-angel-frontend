@@ -309,12 +309,18 @@ function AlterationPanel({
       <p className="t-caption">
         Chờ sửa → Đang sửa → Xong.
         {!canEdit && " Phiếu sửa tại kho tổng, cửa hàng chỉ xem."}
-        {canEdit && waiting && a.status === "waiting" && " Quần đang chờ chuyển từ kho nên chưa sửa được."}
       </p>
       {canEdit && open && (a.status === "waiting" || a.status === "in_progress") && (
         <div className="row-sm">
           {a.status === "waiting" ? (
-            <Button variant="secondary" size="md" loading={startAlt.isPending} disabled={startAlt.isPending} onClick={() => startAlt.mutate()}>
+            <Button
+              variant="secondary"
+              size="md"
+              loading={startAlt.isPending}
+              disabled={waiting || startAlt.isPending}
+              aria-describedby={waiting ? `${id}-reasons` : undefined}
+              onClick={() => startAlt.mutate()}
+            >
               Bắt đầu sửa
             </Button>
           ) : (
@@ -323,6 +329,14 @@ function AlterationPanel({
             </Button>
           )}
           <span className="t-caption">Hiện tại: {ALTERATION_LABEL[a.status]}</span>
+        </div>
+      )}
+      {canEdit && open && waiting && a.status === "waiting" && (
+        <div className="alert alert-warning" id={`${id}-reasons`}>
+          <div className="stack-sm">
+            <strong>Chưa bắt đầu sửa được:</strong>
+            <div>- Quần đang chờ chuyển từ kho{line?.transferCode ? ` (phiếu ${line.transferCode})` : ""}. Nhận hàng ở "Nhận hàng chuyển kho" trước.</div>
+          </div>
         </div>
       )}
       <InlineError error={startAlt.error ?? doneAlt.error} />

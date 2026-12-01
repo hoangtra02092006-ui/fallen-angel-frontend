@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { authApi, subscribeChanges, type NavCounts, type Role } from "@/api";
 import { HOME_BY_ROLE, useSetStaff, useStaff } from "./session";
 import { PageLoading } from "./feedback";
 
-type NavItem = { to: string; label: string; count?: keyof NavCounts };
+/** match: tiền tố đường dẫn của trang chi tiết thuộc mục này (tô mục cha như thiết kế W02). */
+type NavItem = { to: string; label: string; count?: keyof NavCounts; match?: string[] };
 
 /** Menu theo vai trò (docs/06-design/screens/README.md). */
 const NAV: Record<Role, { label: string; items: NavItem[] }> = {
   warehouse_staff: {
     label: "Menu nhân viên kho",
     items: [
-      { to: "/kho/don-can-nhat", label: "Đơn cần nhặt", count: "warehouseToPick" },
+      { to: "/kho/don-can-nhat", label: "Đơn cần nhặt", count: "warehouseToPick", match: ["/kho/don/"] },
       { to: "/kho/ban-giao", label: "Bàn giao vận chuyển" },
       { to: "/kho/phieu-chuyen", label: "Phiếu chuyển cửa hàng", count: "transfersToSend" },
       { to: "/kho/hang-hoan", label: "Nhận hàng hoàn về" },
@@ -86,11 +87,12 @@ export function StaffLayout() {
         <nav className="staff-nav" aria-label={nav.label}>
           {nav.items.map((it) => {
             const n = it.count ? counts.data?.[it.count] : undefined;
+            const active = loc.pathname === it.to || loc.pathname.startsWith(it.to + "/") || !!it.match?.some((p) => loc.pathname.startsWith(p));
             return (
-              <NavLink key={it.to} to={it.to} className={({ isActive }) => (isActive ? "is-active" : undefined)}>
+              <Link key={it.to} to={it.to} className={active ? "is-active" : undefined} aria-current={active ? "page" : undefined}>
                 {it.label}
                 {!!n && <span className="count" aria-label={`${n} việc`}>{n}</span>}
-              </NavLink>
+              </Link>
             );
           })}
         </nav>
