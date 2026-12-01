@@ -1,0 +1,6 @@
+/* Q01 Đơn cần xử lý - chỉ dùng token */
+.q01-body{margin-top:var(--space-4)}
+.q01-flash{margin-top:var(--space-4)}
+.q01-panel__title:focus{outline:0}
+.q01-panel__title:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.q01-body .t-code{white-space:nowrap}
